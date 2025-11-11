@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=swap');
+
+:root{
+    --very-dark-grayish-blue: hsl(217, 19%, 35%);
+     --desaturated-dark-blue: hsl(214, 17%, 51%);
+    --grayish-blue: hsl(212, 23%, 69%);
+    --light-grayish-blue: hsl(210, 46%, 95%);
+
+
+    /* Font family */
+        --ff-main: "Manrope", sans-serif;
+    
+        /* Font weights */
+        --fw-regular: 500;
+        --fw-bold: 700;
+    
+        /* Font sizes */
+        --fs-body: 0.8125rem;
+        /* 13px */
+        --fs-title: 1.25rem;
+        /* 20px */
+        --fs-author: 0.8125rem;
+        /* 13px */
+        --fs-date: 0.75rem;
+        /* 12px */
+}
+*{
+    padding: 0;
+    margin: 0;
+}
+p,.footer-main{
+    margin-top: 1rem;
+}
+p:first-of-type{
+    font-size: var(--fs-title);
+    font-weight: var(--fw-bold);
+}
+
+body{
+    background-color: var(--light-grayish-blue);
+    color: var(--very-dark-grayish-blue);
+
+    font-family: var(--ff-main);
+    font-size: var(--fs-body);
+
+}
+
+.body-text, .footer-main, .share-popup-text{
+    padding: 0 1.5rem;
+}
+
+
+.article-img {
+    width: 100%;
+    height: auto;
+    /* auto height for mobile */
+    border-radius: 12px 12px 0 0;
+    object-fit: cover;
+    /* keeps aspect ratio */
+}
+.main-container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+.container{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 327px;
+    background-color: white;
+    border-radius: 12px;
+}
+
+
+
+.footer-main{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+.footer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 1.5rem;
+    padding-top: 1rem;
+}
+.footer-text{
+    display: flex;
+    flex-direction: column;
+}
+.footer img{
+    width: 3rem;
+    border-radius: 50px;
+}
+.footer-text span:first-of-type{
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-author);
+}
+.footer-text span:last-of-type{
+    font-size: var(--fs-date);
+}
+.icon-share{
+    background-color: var(--light-grayish-blue);
+    padding: 0.5em;
+    border-radius: 50px;
+    cursor: pointer;
+
+}
+.footer-main-disable{
+    display: none;
+}   
+
+.botton{
+    position: relative;
+}
+
+.share-popup{
+    /* hidden by default */
+    /* width: 100%; */
+    background: hsl(214, 17%, 51%);
+    display: none;
+    color: white;
+    border-radius: 0 0 12px 12px;
+    padding: 0;
+    height: 3rem;
+    padding-bottom: 1.5rem;
+    padding-top: 1rem;
+    margin-top: 1rem;
+
+
+}
+.share-popup-active{
+    display: flex;
+}
+
+
+.share-popup-text{
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    /* important */
+    padding: 0 1.5rem;
+    /* optional, for spacing inside popup */
+    
+}
+.share-popup-text > img{
+
+}
+.share-popup-text img{
+    border-radius: 50px;
+    cursor: pointer;
+}
+ /* Desktop styles */
+@media screen and (min-width: 768px) {
+    .container {
+        flex-direction: row;
+        max-width: 730px;
+    }
+
+    .article-img {
+        width: 285px;
+        border-radius: 12px 0 0 12px;
+    }
+
+    .body-text {
+        padding: 2rem 2.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+
+
+    /* Desktop floating share popup */
+    .share-popup {
+        display: none;
+        position: absolute;
+        bottom: calc(100%);
+        right: -65px;
+        /* Adjusted position */
+        transform: none;
+        background: var(--very-dark-grayish-blue);
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 10px;
+        margin: 0;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+        white-space: nowrap;
+    }
+
+    /* Arrow pointing down */
+    .share-popup::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        right: 90px;
+        /* Adjusted to align with share button */
+        width: 0;
+        height: 0;
+        border-left: 12px solid transparent;
+        border-right: 12px solid transparent;
+        border-top: 12px solid var(--very-dark-grayish-blue);
+    }
+
+    .share-popup-active {
+        display: flex;
+    }
+
+    .share-popup-text {
+        gap: 1rem;
+        padding: 0;
+    }
+
+
+    .share-popup .icon-share {
+        display: none;
+    }
+
+
+    .icon-share-active svg path {
+        fill: white;
+    }
+
+    .icon-share-color{
+        background-color: var(--very-dark-grayish-blue);
+        color: white;
+
+    }
+}
